@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useVoiceCapture } from '@/hooks/useVoiceCapture'
 import { ShiftNote, ShiftNoteStructured, ParseNoteResponse, COMPLETENESS_THRESHOLD } from '@/lib/types'
+import { EXTRACTION_MODEL_LABEL } from '@/lib/model-label'
 
 interface NoteReviewProps {
   transcript: string
@@ -150,7 +151,7 @@ export function NoteReview({ transcript, deviceId, onSave, onBack }: NoteReviewP
       <div className="flex flex-col items-center gap-4 py-12">
         <div className="w-10 h-10 rounded-full border-4 border-t-transparent animate-spin"
           style={{ borderColor: '#0f5f68', borderTopColor: 'transparent' }} />
-        <p className="text-sm" style={{ color: '#687d85' }}>Extracting fields with Llama 3.1…</p>
+        <p className="text-sm" style={{ color: '#687d85' }}>Extracting fields with {EXTRACTION_MODEL_LABEL}…</p>
       </div>
     )
   }

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { ShiftNote } from '@/lib/types'
-import { hfChat, HF_SUMMARY_MODEL, HF_SUMMARY_PROVIDER } from '@/lib/hf-client'
+import { hfChatWithFallback, HF_SUMMARY_CANDIDATES } from '@/lib/hf-client'
 
 export interface ShiftSummaryRequest {
   notes: ShiftNote[]
@@ -241,16 +241,14 @@ export async function POST(req: NextRequest) {
   let narrative: string
   try {
     const factSheet = buildFactSheet(notes)
-    const raw = await hfChat({
-      provider: HF_SUMMARY_PROVIDER,
-      model: HF_SUMMARY_MODEL,
+    const { content: raw } = await hfChatWithFallback({
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
         { role: 'user', content: `Facts:\n${factSheet}` },
       ],
       maxTokens: 300,
       temperature: 0,
-    })
+    }, HF_SUMMARY_CANDIDATES)
 
     // Accept if output contains at least one numbered line (1. or 1) format)
     narrative = raw.trim()

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { VoiceCapture } from '@/components/capture/VoiceCapture'
 import { NoteReview } from '@/components/capture/NoteReview'
+import { EXTRACTION_MODEL_LABEL } from '@/lib/model-label'
 import { ShiftSummary } from '@/components/capture/ShiftSummary'
 import { ShiftNote } from '@/lib/types'
 import { buildSeedNotes } from '@/lib/seed-notes'
@@ -306,7 +307,7 @@ export default function CapturePage() {
               Review & confirm
             </h1>
             <p className="text-sm text-center mb-8" style={{ color: '#687d85' }}>
-              Llama 3.1 extracted these fields. Edit anything that looks wrong.
+              {EXTRACTION_MODEL_LABEL} extracted these fields. Edit anything that looks wrong.
             </p>
             <NoteReview
               transcript={transcript}

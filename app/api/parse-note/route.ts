@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { ShiftNoteStructured, ParseNoteRequest, ParseNoteResponse } from '@/lib/types'
 import { enrichWithCompleteness } from '@/lib/completeness'
-import { hfChat, parseJsonResponse } from '@/lib/hf-client'
+import { hfChatWithFallback, parseJsonResponse } from '@/lib/hf-client'
 import { glossaryPromptBlock } from '@/lib/glossary'
 
 const SYSTEM_PROMPT = `You are an industrial shift note parser. Extract structured information from a spoken shift note transcript.
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
 
   let extracted: ShiftNoteStructured
   try {
-    const raw = await hfChat({
+    const { content: raw } = await hfChatWithFallback({
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
         { role: 'user', content: `Transcript: "${transcript.trim()}"` },
